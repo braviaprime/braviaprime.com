@@ -1,36 +1,24 @@
 # Dependencies
 node_modules/
 
-# Env files
-.env.production
-.env*.local
-.env.local
-.env
-.next/
+# Turborepo
+.turbo/
 
+# TypeScript
+tsconfig.tsbuildinfo
+
+# Environment Variables
+.env*
+!.env.schema
+
+# Test Artifacts
+coverage/
+playwright-report/
+test-results/
+apps/web/src/tests/e2e/.auth/
 
 # Vercel
 .vercel/
 
-# Misc
+# Miscellaneous
 .DS_Store
-
-# Outputs
-.next/
-
-# Content Collections
-.content-collections
-
-# Testing
-playwright-report/
-test-results/
-coverage/
-src/tests/e2e/.auth/
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# Cosmos
-cosmos.imports.ts
-cosmos-export

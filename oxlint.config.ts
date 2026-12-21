@@ -1,46 +1,31 @@
-import { defineConfig } from "@braviaprime/oxlint-config";
+import { defineConfig, paraglide, playwright, react, tailwindcss, vitest } from '@nelsonlaidev/oxlint-config'
 
 export default defineConfig({
-  custom: {
-    tailwindcss: {
-      entryPoint: "src/styles/globals.css",
-      ignore: ["not-prose", "shiki", "toaster"],
-    },
-    playwright: {
-      files: [`src/tests/e2e/**/*.test.{ts,tsx}`],
-      assertFunctionNames: ["a11y", "checkAppliedTheme", "checkStoredTheme"],
-    },
-    vitest: {
-      files: [`src/tests/unit/**/*.test.{ts,tsx}`],
+  overrides: [
+    react(),
+    tailwindcss({
+      rules: {
+        'better-tailwindcss/no-unknown-classes': [
+          'error',
+          { ignore: ['not-prose', 'shiki', 'mdx-lightbox', 'yarl__button'] },
+        ],
+      },
+    }),
+    playwright({
+      files: ['apps/web/src/tests/e2e/**/*.test.{ts,tsx}'],
+      rules: {
+        'playwright/expect-expect': ['error', { assertFunctionNames: ['a11y'] }],
+      },
+    }),
+    vitest({
+      files: ['apps/web/src/tests/unit/**/*.test.{ts,tsx}'],
+    }),
+    paraglide(),
+  ],
+  settings: {
+    'better-tailwindcss': {
+      cwd: './packages/ui',
+      entryPoint: './src/styles/globals.css',
     },
   },
-  config: {
-    overrides: [
-      {
-        files: ["src/components/ui/*.fixture.tsx"],
-        plugins: ["nextjs"],
-        rules: {
-          "nextjs/no-html-link-for-pages": "off",
-        },
-      },
-      {
-        files: ["**/*.{ts,tsx}"],
-        rules: {
-          "no-restricted-imports": [
-            "error",
-            {
-              paths: [
-                {
-                  name: "@tanstack/react-table",
-                  importNames: ["useReactTable"],
-                  message:
-                    "Please use the custom hook from `@/hooks/use-react-table` instead.",
-                },
-              ],
-            },
-          ],
-        },
-      },
-    ],
-  },
-});
+})

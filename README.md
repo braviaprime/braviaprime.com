@@ -1,260 +1,159 @@
 <div align="center">
   <a href="https://braviaprime.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="public/images/dark-header.png">
-      <img alt="Project Banner" src="public/images/light-header.png" width="100%">
-    </picture>
+    <img alt="Bravíaprime homepage" src=".github/images/header.png" width="100%">
   </a>
-
-  <br />
-  <br />
 
   <h1>braviaprime.com</h1>
 
   <p>
-    <strong>A high-performance, i18n-native personal engineering platform & research hub.</strong>
+    <strong>Software at the surface. Research in the deep.</strong><br />
+    The personal site, research hub and blog of Olanrewaju Toyyib Olaitan, full-stack engineer and AI researcher.
   </p>
 
   <p>
-    <a href="https://braviaprime.com">Live Demo</a> •
-    <a href="#key-architectural-highlights">Architecture</a> •
-    <a href="#getting-started">Getting Started</a> •
-    <a href="#academic--engineering-relevance">Ph.D. Context</a>
+    <a href="https://braviaprime.com">Live site</a> •
+    <a href="#whats-inside">What's inside</a> •
+    <a href="#local-development">Local development</a> •
+    <a href="DEPLOYMENT.md">Deploying</a> •
+    <a href="#credits">Credits</a>
   </p>
 
-  <!-- Badges -->
   <p>
-    <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-    <img src="https://img.shields.io/badge/TypeScript_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white" alt="Bun" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-    <img src="https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black" alt="Drizzle" />
-    <img src="https://img.shields.io/github/license/braviaprime/braviaprime.com?style=for-the-badge&labelColor=111111" alt="License" />
+    <img src="https://img.shields.io/badge/TanStack_Start-111111?style=for-the-badge&logo=reactquery&logoColor=white" alt="TanStack Start" />
+    <img src="https://img.shields.io/badge/React_19-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+    <img src="https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black" alt="Drizzle ORM" />
+    <img src="https://img.shields.io/badge/pnpm_+_Turborepo-F69220?style=for-the-badge&logo=pnpm&logoColor=white" alt="pnpm and Turborepo" />
   </p>
 </div>
 
 ---
 
-# 📌 Executive Summary
+## What's inside
 
-`braviaprime.com` is a full-stack engineering portfolio and technical publishing platform built with **Next.js 16 (App Router & Turbopack)**. Designed with production-grade reliability, internationalization, and deterministic performance in mind, this project serves as both a digital presence and a sandbox for testing modern web infrastructure, distributed caching, and component architectures.
+The site is a dive: every section sits deeper in the ocean, and a depth meter on the side follows you down from the sunlight zone to the abyss.
 
-## Academic & Engineering Relevance
+**Research hub (new)**
 
-- **High-Performance System Design:** Engineered to achieve near-100 Lighthouse scores across Performance, Accessibility, and SEO metrics.
-- **Strict Type Safety & Code Quality:** Pure TypeScript implementation with full schema validation (`t3-env`), automated quality gates (`Lefthook`), and unit/E2E test suites (`Vitest`, `Playwright`).
-- **Global Localization (i18n):** Multi-language routing and message management across English, Spanish, Japanese, Portuguese, and Chinese locales.
+- `/research` lists every paper, review and thesis with search, type filters and year groups, plus live counts of publications, peer-reviewed work and journals.
+- Each publication has its own page with the abstract summary, keywords, authors, DOI, PDF and related project.
+- One-click citations in APA, IEEE and BibTeX, and the whole list as a single file at [`/research.bib`](https://braviaprime.com/research.bib).
+- Google Scholar `citation_*` tags and Schema.org `ScholarlyArticle` / `Thesis` data on every publication page, and a `Person` profile with ORCID and affiliation for search engines.
+- Featured research on the home page, and Open Graph images generated for each paper.
 
----
+**Everywhere**
 
-# 🛠️ Tech Stack & System Architecture
+- Command palette: press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> to jump to any page, paper, article or project.
+- Six languages (English, 繁體中文, 简体中文, 日本語, Español, Português) with a URL prefix for each language.
+- Blog with MDX, comments, replies, likes and view counts; guestbook; dashboard with GitHub, YouTube and WakaTime stats; an admin area.
+- Sign-in with GitHub or Google, email notifications for comments and replies, RSS feed and sitemap.
 
-| Domain                   | Technologies Used                                     |
-| ------------------------ | ----------------------------------------------------- |
-| **Framework & Core**     | Next.js 16 (App Router), TypeScript, Bun Runtime      |
-| **Database & Cache**     | Drizzle ORM, PostgreSQL, Redis (Upstash)              |
-| **API Layer**            | oRPC, Next.js Server Actions, t3-env Validation       |
-| **Content Engine**       | MDX, Shiki (Syntax Highlighting), Content Collections |
-| **Internationalization** | `next-intl` (Multi-locale Routing)                    |
-| **Auth & Security**      | Better Auth, Upstash Rate Limiting                    |
-| **UI & Animation**       | Base UI, Tailwind CSS, Motion (Framer Motion)         |
-| **Testing & CI/CD**      | Vitest, Playwright, ESLint, Prettier, Lefthook        |
+### Email notifications
 
----
+<table width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <strong>Comment notification</strong><br /><br />
+      <img alt="Comment notification email" src=".github/images/comment-notification-email.png" width="90%">
+    </td>
+    <td align="center" width="50%">
+      <strong>Reply notification</strong><br /><br />
+      <img alt="Reply notification email" src=".github/images/reply-notification-email.png" width="90%">
+    </td>
+  </tr>
+</table>
 
-# 🚀 Key Features
+## Tech stack
 
-## 📐 Modular Component Architecture & Design System
+| Area                | Tools                                                             |
+| ------------------- | ----------------------------------------------------------------- |
+| Framework           | TanStack Start, React 19, Vite, Nitro                             |
+| Language and checks | TypeScript, oxlint, oxfmt, cspell, knip, Lefthook                 |
+| Data                | PostgreSQL with Drizzle ORM, Upstash Redis (cache, rate limiting) |
+| API and auth        | oRPC, Better Auth                                                 |
+| Content             | MDX via Content Collections, Shiki                                |
+| Languages           | Paraglide JS (inlang)                                             |
+| UI                  | Base UI, Tailwind CSS 4, Storybook                                |
+| Environment         | varlock (typed, validated `.env.schema`)                          |
+| Tests               | Vitest, Playwright                                                |
 
-- Built on top of accessible primitives (Base UI) paired with custom Tailwind design tokens.
-- Light & Dark theme support with automatic system-preference detection.
-- Interactive MDX components with live code blocks, image zoom, and dynamic Table of Contents generation.
-
-## 🌐 Distributed Data & Performance Optimization
-
-- **Caching Layer:** Redis caching for dynamic views, comment aggregation, and real-time Spotify API stats.
-- **Rate Limiting:** Distributed sliding-window rate limiting via Upstash to protect API routes.
-- **Edge SEO:** Dynamic Open Graph image generation (`next/og`), structured JSON-LD schemas, and automated RSS/Sitemap generation.
-
-## 💬 Real-Time Engagement & Admin Suite
-
-- **Interactive Comments & Likes:** Custom-built nested comment system with optimistic UI updates and like counters.
-- **Transactional Emails:** Responsive HTML email templates (`React Email`) for reply/comment notifications.
-- **System Monitoring:** Integrated Umami analytics for privacy-focused site metrics.
-
----
-
-## 📧 Email Notifications Preview
-
-<div align="center">
-  <table width="100%">
-    <tr>
-      <td align="center" width="50%">
-        <strong>Comment Notification</strong><br/><br/>
-        <img alt="Comment notification template" src="public/images/comment-notification-email.png" width="90%">
-      </td>
-      <td align="center" width="50%">
-        <strong>Reply Notification</strong><br/><br/>
-        <img alt="Reply notification template" src="public/images/reply-notification-email.png" width="90%">
-      </td>
-    </tr>
-  </table>
-</div>
-
----
-
-# 📁 Repository Structure
+## Repository layout
 
 ```text
 braviaprime.com/
-├── public/                         # Optimized static assets and design resources
-├── src/
-│   ├── app/                        # Next.js App Router ([locale] dynamic routing)
-│   ├── components/                 # Reusable, accessible UI components
-│   ├── constants/                  # Application constants
-│   ├── content/                    # Structured MDX content & dynamic collections
-│   ├── contexts/                   # React contexts
-│   ├── db/                         # PostgreSQL schemas, migrations (Drizzle ORM)
-│   ├── emails/                     # React Email templates
-│   ├── hooks/                      # Custom React hooks
-│   ├── i18n/                       # Routing & translation configuration
-│   ├── lib/                        # Utility libraries
-│   ├── mdx-plugins/                # Custom Rehype and Remark plugins
-│   ├── orpc/                       # Strongly typed API endpoints
-│   ├── styles/                     # Global styles
-│   ├── tests/                      # Unit (Vitest) & E2E (Playwright) test suites
-│   └── utils/                      # Utility functions
-├── docker-compose.yml              # Development container orchestration
-└── package.json                    # Dependency manifest & script definitions
+├── apps/
+│   ├── web/                 # The website (routes, features, content, public assets)
+│   └── storybook/           # UI component workshop
+├── packages/
+│   ├── api/                 # oRPC routers (GitHub, YouTube, comments, likes, ...)
+│   ├── auth/                # Better Auth setup
+│   ├── db/                  # Drizzle schema, migrations, seed, upgrade/ SQL
+│   ├── email/               # React Email templates
+│   ├── kv/                  # Redis cache and rate limiting
+│   ├── mdx/                 # MDX plugins
+│   ├── scripts/             # README image generator
+│   ├── ui/                  # Shared components
+│   └── utils/               # Shared helpers
+├── DEPLOYMENT.md            # Vercel, environment variables, database upgrade
+└── vercel.json
 ```
 
----
+## Local development
 
-# 💻 Local Development & Setup
+You'll need Node.js 24+, the pnpm version pinned in [`package.json`](package.json) (run `corepack enable` once), and Docker Compose. Run the commands below from the repository root.
 
-## Prerequisites
+Create `apps/web/.env.local` with these settings. Generate a different value for each blank secret with `openssl rand -hex 32`, and keep `IP_ADDRESS_SALT` stable. See the [environment schema](apps/web/.env.schema) for optional integrations.
 
-Ensure you have the following installed on your machine:
-
-- **Node.js:** `>= 24.0.0`
-- **Bun:** `>= 1.0.0`
-- **Docker Engine & Compose**
-- **VS Code** (recommended)
-
-## Environment & Startup Sequence
-
-### 1. Clone & Install Dependencies
+```dotenv
+DATABASE_URL="postgres://postgres:postgres@localhost:5432/braviaprime"
+UPSTASH_REDIS_REST_URL="http://localhost:8079"
+UPSTASH_REDIS_REST_TOKEN="local-uprest-token-7f3c9a2e6b1d4f80"
+IP_ADDRESS_SALT=""
+BETTER_AUTH_SECRET=""
+JWT_SECRET=""
+RESEND_FROM_EMAIL="Local Development <noreply@example.com>"
+```
 
 ```bash
-git clone https://github.com/braviaprime/braviaprime.com.git
-cd braviaprime.com
-bun install
+pnpm install
+pnpm env:check
+pnpm env:generate
+docker compose up -d --wait
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
 ```
 
-### 2. Configure Environment Variables
+Open [localhost:3000](http://localhost:3000).
 
-```bash
-cp .env.example .env.local
-```
+| Command                               | What it does                                  |
+| ------------------------------------- | --------------------------------------------- |
+| `pnpm dev`                            | Website on port 3000                          |
+| `pnpm email:dev`                      | Email template preview on port 3001           |
+| `pnpm storybook`                      | Component workshop on port 6006               |
+| `pnpm build`                          | Production build                              |
+| `pnpm lint` / `pnpm format`           | Lint and format                               |
+| `pnpm typecheck`                      | Type-check every package                      |
+| `pnpm test:unit` / `pnpm test:e2e`    | Unit and end-to-end tests                     |
+| `pnpm i18n:check` / `pnpm spellcheck` | Translation and spelling checks               |
+| `pnpm readme:images`                  | Re-create the screenshots used in this README |
 
-### 3. Start Local Database & Cache
+## Adding a publication
 
-```bash
-docker compose up -d
-```
+1. Put the PDF in `apps/web/public/academic-writings/` (in `publication/`, `dissertation/` or `project/`).
+2. Add an entry to [`apps/web/src/features/research/publications.ts`](apps/web/src/features/research/publications.ts): title, authors (mark yourself with `me: true`), year, venue, volume, issue, pages, DOI, keywords and a short summary. Set `featured: true` to show it on the home page.
 
-### 4. Execute Migrations & Seed Data
+The research page, the publication page, citations, `/research.bib`, the sitemap, the command palette and the Open Graph image all update from that one entry.
 
-```bash
-bun db:migrate
-bun db:seed
-```
+## Deploying
 
-### 5. Launch Development Servers
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the Vercel settings, the environment variables that changed from the old Next.js site, and the one-time database upgrade.
 
-```bash
-bun dev
-# Main Next.js App -> http://localhost:3000
+## Credits
 
-bun email:dev
-# React Email Server -> http://localhost:3001
-```
+The ocean design and the codebase this site is built on are [Seafold](https://github.com/nelsonlaidev/nelsonlai.dev) by [Nelson Lai](https://nelsonlai.dev), released under the MIT License. The research hub, publication pages, citation tools and command palette were added for this site.
 
-## 📊 Local Service Map
+## License
 
-| Service          | Address                 | Purpose                  |
-| ---------------- | ----------------------- | ------------------------ |
-| Next.js Frontend | `http://localhost:3000` | Local Web Server         |
-| React Email      | `http://localhost:3001` | Email Template Previewer |
-| Cosmos           | `http://localhost:3002` | Component Playground     |
-| PostgreSQL       | `localhost:5432`        | Relational Database      |
-| Redis            | `localhost:6379`        | In-Memory Data Store     |
-| Redis Serverless | `localhost:8079`        | Upstash Emulator         |
-
----
-
-# 🧪 Quality Assurance & Available Scripts
-
-```bash
-# Development & Tools
-bun dev
-bun email:dev
-bun cosmos
-
-# Build & Production
-bun run build
-bun start
-bun analyze
-
-# Quality Control & Testing
-bun check
-bun lint
-bun typecheck
-bun format
-bun knip
-bun test:unit
-bun test:e2e
-
-# Database Operations
-bun db:migrate
-bun db:seed
-bun db:push
-bun db:reset
-bun db:studio
-```
-
----
-
-# 🤝 Credits & Acknowledgments
-
-This project stands on the shoulders of the open-source community:
-
-- **Base Blog Template:** Inspired by [Tailwind Next.js Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog).
-- **Design Language:** Inspired by [Geist UI Kit](https://www.figma.com/community/file/1266863403759514317/geist-ui-kit-for-figma).
-- **Subsystem Architecture:** Comment engine adapted from [fuma-comment](https://github.com/fuma-nama/fuma-comment), Rehype plugins from [fumadocs](https://github.com/fuma-nama/fumadocs), and UI components from [shadcn/ui](https://github.com/shadcn-ui/ui).
-
----
-
-# 👨‍💻 Author & Research Context
-
-**Olanrewaju Toyyib (Bravíaprime)**
-
-_Software Engineer & Academic Researcher_
-
-- 🌐 **Website:** https://braviaprime.com
-- 🐙 **GitHub:** https://github.com/braviaprime
-- 🎓 **Academic Target:** Prospective Ph.D. Candidate in Computer Science / Software Engineering at **Technical University of Munich (TUM), Germany**.
-
----
-
-# 🤝 Sponsorship & Support
-
-If you find this project helpful or relevant to your research, consider sponsoring the repository:
-
-👉 https://github.com/sponsors/braviaprime
-
----
-
-# 📄 License
-
-Distributed under the MIT License. See the LICENSE file for details.
+The code is under the [MIT License](LICENSE). The publications and their PDFs remain © their authors.

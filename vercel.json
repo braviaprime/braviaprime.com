@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter '@repo/web...' run env:generate && VITE_COMMIT_SHA=$VERCEL_GIT_COMMIT_SHA pnpm --filter '@repo/web...' run build"
+}
