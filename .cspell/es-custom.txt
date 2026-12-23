@@ -3,13 +3,16 @@ autodirigido
 conferencista
 configurables
 contáctanos
+conversor
 creativamente
+desactualizados
 desinversión
 encuéntrame
 licenciantes
 microinteracciones
 minimalista
 monoalfabética
+Múnich
 parsear
 personalizador
 precompilados
@@ -18,5 +21,6 @@ previsualizar
 prototipado
 rediseño
 renderizado
+renderizados
 tacómetro
 troya

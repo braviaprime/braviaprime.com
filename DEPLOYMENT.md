@@ -1,107 +1,128 @@
 # Deploying braviaprime.com
 
-The site moved from a single Next.js app to a pnpm + Turborepo monorepo. The website now lives in `apps/web` and is built with TanStack Start, Vite and Nitro. The Vercel project, its environment variables and the database each need a one-time update. Do the steps in this order.
+This version moves the site onto the newest Detent design with its own Bravíaprime instruments, fixes signing in, and upgrades the database automatically on the first production deploy. Do the steps in order. Each one takes a few minutes.
 
-## 1. Replace the code in the GitHub repository
+## Why signing in failed
 
-Every old file (`src/`, `next.config.ts`, `bun.lock` and so on) must go, so replace the repository's contents instead of uploading the new files on top. On a computer, with the zip unpacked next to the repository:
+The site is served at `https://www.braviaprime.com` (Vercel sends `braviaprime.com` there), but `SITE_URL` said `https://braviaprime.com`. Sign-in compares the page's address with `SITE_URL`, saw two different sites and refused with "Invalid origin". The code now accepts both addresses, and step 2 sets `SITE_URL` to the address your visitors actually see, which also keeps people signed in after GitHub or Google sends them back.
 
-```bash
-git clone https://github.com/braviaprime/braviaprime.com.git
-cd braviaprime.com
-git checkout -b ocean-redesign
+## 1. Put the code on GitHub
+
+Your last push was rejected because a branch called `ocean-redesign` already exists on GitHub from the previous upload (it was merged in pull request #1). Use a new branch name instead.
+
+In your Downloads folder, right-click `braviaprime.com-detent.zip`, choose **Extract All…** and keep the suggested folder name. Open the new `braviaprime.com-detent` folder and check that `package.json` and the `apps` folder are directly inside it. Then, in Command Prompt:
+
+```bat
+cd "C:\my website\braviaprime.com\braviaprime.com\braviaprime.com"
+git checkout main
+git pull
+git checkout -b detent-redesign
 git rm -r -q .
-cp -a ../braviaprime.com-new/. .   # the folder from the zip, hidden files included
+robocopy "%USERPROFILE%\Downloads\braviaprime.com-detent" . /E /XD .git
 git add -A
-git commit -m "Move to the ocean redesign on TanStack Start"
-git push -u origin ocean-redesign
+git commit -m "Move to the Detent design with the Bravíaprime collection"
+git push -u origin detent-redesign
 ```
 
-Then open a pull request. Don't merge it until steps 2 and 3 are done.
+`git rm` clears the old files so nothing from the previous version is left behind, and `robocopy` copies the new ones in, hidden files included. Robocopy reports a number when it finishes; 1 means the files were copied. If you unzipped somewhere else, change the folder in the `robocopy` line.
+
+On GitHub, open a pull request from `detent-redesign` into `main`. Don't merge it until steps 2 to 4 are done.
 
 ## 2. Update the Vercel project
 
 In the Vercel dashboard, open the project, then **Settings**.
 
-**Build and Deployment**
+**Domains**: keep `www.braviaprime.com` as the main domain with `braviaprime.com` redirecting to it, as it is now.
 
-- **Root Directory**: leave it empty (the repository root). [`vercel.json`](vercel.json) sets the framework to "Other" and gives Vercel the install and build commands, so nothing else needs to change here.
-- If you had turned on an override for **Build Command**, **Install Command** or **Output Directory** for the old Next.js site, switch it off.
-- **Node.js Version**: 24.x.
+**Build and Deployment**: leave **Root Directory** empty and turn off any override for the build, install or output settings. [`vercel.json`](vercel.json) gives Vercel the commands. **Node.js Version**: 24.x.
 
-**Environment Variables**: make these changes for Production (and Preview, if you use preview deployments).
+**Environment Variables** (Production, and Preview if you use previews):
 
-| Old site (Next.js)                   | New site                       | Notes                                                                                                                                |
-| ------------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| —                                    | `ENABLE_EXPERIMENTAL_COREPACK` | **Add**, value `1`. Lets Vercel use the pnpm version pinned in `package.json`.                                                       |
-| `NEXT_PUBLIC_SITE_URL`               | `SITE_URL`                     | `https://braviaprime.com`, with no slash at the end.                                                                                 |
-| `DATABASE_URL`                       | `DATABASE_URL`                 | Unchanged.                                                                                                                           |
-| `UPSTASH_REDIS_REST_URL`, `_TOKEN`   | unchanged                      | Old cached values are ignored automatically, so there is nothing to flush.                                                           |
-| `IP_ADDRESS_SALT`                    | `IP_ADDRESS_SALT`              | Must now be at least 32 characters. If yours is shorter, make a new one: past likes stay, but visitors can like each post once more. |
-| `BETTER_AUTH_SECRET`                 | `BETTER_AUTH_SECRET`           | At least 32 characters.                                                                                                              |
-| `JWT_SECRET`                         | `JWT_SECRET`                   | Now required, at least 32 characters (`openssl rand -hex 32`).                                                                       |
-| —                                    | `RESEND_FROM_EMAIL`            | **Add.** Sender for notification emails, e.g. `Bravíaprime <noreply@braviaprime.com>`. Required even without Resend.                 |
-| `CLOUDFLARE_R2_ENDPOINT`             | `R2_ENDPOINT`                  | Rename.                                                                                                                              |
-| `CLOUDFLARE_R2_ACCESS_KEY_ID`        | `R2_ACCESS_KEY_ID`             | Rename.                                                                                                                              |
-| `CLOUDFLARE_R2_SECRET_ACCESS_KEY`    | `R2_SECRET_ACCESS_KEY`         | Rename.                                                                                                                              |
-| `CLOUDFLARE_R2_BUCKET_NAME`          | `R2_BUCKET`                    | Rename.                                                                                                                              |
-| `CLOUDFLARE_R2_PUBLIC_URL`           | `R2_PUBLIC_URL`                | Rename; no slash at the end.                                                                                                         |
-| `NEXT_PUBLIC_UMAMI_URL`              | `UMAMI_URL`                    | Rename.                                                                                                                              |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID`       | `UMAMI_WEBSITE_ID`             | Rename.                                                                                                                              |
-| `POSTHOG_*`, `NEXT_PUBLIC_POSTHOG_*` | —                              | No longer used; you can delete them.                                                                                                 |
-| —                                    | `IPINFO_TOKEN`                 | Optional. Shows the country of each signed-in session on the account page ([ipinfo.io](https://ipinfo.io/developers), free plan).    |
+| Variable                                    | Value                                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `SITE_URL`                                  | **Change to** `https://www.braviaprime.com`, with no slash at the end. This is the sign-in fix.  |
+| `BETTER_AUTH_URL`                           | Delete it if you added it. It follows `SITE_URL` by itself.                                      |
+| `ENABLE_EXPERIMENTAL_COREPACK`              | `1` (keep it if it is already there). Lets Vercel use the pnpm version pinned in `package.json`. |
+| `R2_*`, `GOOGLE_API_KEY`, `VITE_COMMIT_SHA` | No longer used. You can delete them.                                                             |
+| `SENTRY_DSN`                                | Optional. Error reports, if you use Sentry.                                                      |
+| `UMAMI_API_TOKEN`                           | Optional. Lets the dashboard read your Umami analytics.                                          |
 
-These keep their names: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, `GOOGLE_API_KEY`, `GITHUB_TOKEN`, `WAKATIME_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `DISCORD_WEBHOOK_URL`, `RESEND_API_KEY`, `AUTHOR_EMAIL`. Sign-in still uses `/api/auth/callback/github` and `/api/auth/callback/google`, so the GitHub and Google OAuth apps need no changes.
+These stay as they are: `DATABASE_URL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `IP_ADDRESS_SALT`, `BETTER_AUTH_SECRET`, `JWT_SECRET` (each secret at least 32 characters), `RESEND_FROM_EMAIL`, and the optional `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_TOKEN`, `WAKATIME_API_KEY`, `SPOTIFY_*`, `RESEND_API_KEY`, `AUTHOR_EMAIL`, `DISCORD_WEBHOOK_URL`, `IPINFO_TOKEN`, `UMAMI_URL` and `UMAMI_WEBSITE_ID`. The full list with descriptions is in [`apps/web/.env.schema`](apps/web/.env.schema). If one is missing or wrong, the build stops and prints a table naming it.
 
-The full list, with types and descriptions, is in [`apps/web/.env.schema`](apps/web/.env.schema). The build checks every value against it and stops with a table naming any variable that is missing or wrong.
+The values are checked and baked in at build time, so redeploy after changing any of them.
 
-How the environment reaches the site on Vercel: the values are checked at build time and bundled into the server function, never into browser code. After changing a variable, redeploy so the new value is used.
+## 3. Update the sign-in apps
 
-## 3. Back up the database
+**GitHub**: Settings → Developer settings → OAuth Apps → your app.
 
-Take a backup before anything touches the database: your provider's backup or branch feature (Neon, Supabase, Vercel Postgres), or
+- Homepage URL: `https://www.braviaprime.com`
+- Authorization callback URL: `https://www.braviaprime.com/api/auth/callback/github`
+
+**Google**: Google Cloud Console → APIs & Services → Credentials → your OAuth client.
+
+- Authorized JavaScript origins: `https://www.braviaprime.com` and `https://braviaprime.com`
+- Authorized redirect URIs: `https://www.braviaprime.com/api/auth/callback/google`
+
+## 4. Back up the database
+
+Use your provider's backup or branch feature (Neon, Supabase, Vercel Postgres), or run this with your database address in place of `DATABASE_URL`:
 
 ```bash
-pg_dump "$DATABASE_URL" --format=custom --file=braviaprime-before-upgrade.dump
+pg_dump "DATABASE_URL" --format=custom --file=braviaprime-before-upgrade.dump
 ```
 
-## 4. Deploy
+## 5. Deploy
 
-Merge the pull request (or push to `main`). Vercel runs:
+Merge the pull request. Vercel installs, builds, and then runs the database step (`pnpm --filter @detent/db db:deploy`), which looks at the database and does the right thing once:
 
-```bash
-pnpm install --frozen-lockfile
-pnpm --filter '@repo/web...' run env:generate
-VITE_COMMIT_SHA=$VERCEL_GIT_COMMIT_SHA pnpm --filter '@repo/web...' run build
-```
+| The database is             | What happens                                                                                                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The original Next.js site's | [`from-nextjs-site.sql`](packages/db/upgrade/from-nextjs-site.sql) moves the old tables into a `legacy` schema and copies users, sign-ins, comments, likes, views and guestbook messages into the new tables. |
+| The previous redesign's     | [`from-previous-version.sql`](packages/db/upgrade/from-previous-version.sql) adds visitor passes, avatars, reply threads, guest visitors, guestbook likes and replies, and moderation logs.                   |
+| Empty                       | All tables are created.                                                                                                                                                                                       |
+| Already current             | Nothing changes.                                                                                                                                                                                              |
 
-The build writes Vercel's Build Output folder (`.vercel/output`) at the repository root. The footer links to the deployed commit.
+Each upgrade runs in a single transaction: if anything fails, the database is left exactly as it was, the build stops, and the previous deployment stays live. The log says what went wrong. Preview deployments never touch the database; only production deploys do.
 
-Pages, research, PDFs and blog posts work as soon as the deployment is live. Comments, likes, the guestbook and sign-in need step 5.
+The step takes seconds. In the minute between the upgrade and the new deployment going live, the old site may show errors for comments and the guestbook.
 
-## 5. Upgrade the database (one time)
-
-The new site uses new table names, so the old data has to be moved. [`packages/db/upgrade/from-nextjs-site.sql`](packages/db/upgrade/from-nextjs-site.sql) does it in one transaction: if anything fails, nothing changes.
-
-- It moves the old tables into a schema called `legacy` (nothing is deleted).
-- It creates the new tables and marks the new migration as applied.
-- It copies users, sign-in accounts, active sessions, post views and likes, comments, comment votes, guestbook messages, notification settings and unsubscribes.
-- It refuses to run on a database that was already upgraded.
-
-Run it right after the new deployment is live (the old site stops working with the database once it runs). Either paste the whole file into your provider's SQL editor, or run:
-
-```bash
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f packages/db/upgrade/from-nextjs-site.sql
-```
-
-Then check the guestbook, a blog post's comments and signing in. When everything looks right, you can drop the old copy:
+When everything works, you can drop the copy of the original tables in your database's SQL editor:
 
 ```sql
 DROP SCHEMA legacy CASCADE;
 ```
 
-Starting with an empty database instead? Point `DATABASE_URL` at it and run `pnpm db:migrate` from the repository root. Future schema changes also go through `pnpm db:migrate`.
+## 6. Check the site
+
+- Sign in with GitHub and with Google, then reload: you should stay signed in.
+- Leave a guestbook message, like a post and post a comment.
+- Open the dashboard, the uses desk at night, and an article's cartridge.
+
+If your account was an admin before, it stays one and gets visitor pass number 1. To make an account admin by hand, run `UPDATE users SET role = 'admin' WHERE email = 'you@example.com';` in the SQL editor, then sign out and in again to open `/admin`.
+
+## Troubleshooting
+
+| What you see                                   | What to do                                                                                                           |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| "Invalid origin" when signing in               | `SITE_URL` doesn't match the address in the browser. Set it to `https://www.braviaprime.com` and redeploy.           |
+| Sign-in works but you are signed out after it  | Same cause: the session belongs to the address in `SITE_URL`. Make it the address visitors end up on, then redeploy. |
+| GitHub says the redirect URI is not associated | Update the callback URL in step 3.                                                                                   |
+| The build stops with an environment table      | Add or fix the variables it names.                                                                                   |
+| The build stops at "Database generation"       | Read the message under it. The database was not changed. Fix the cause and redeploy, or run the SQL file yourself.   |
+| pnpm version errors                            | Add `ENABLE_EXPERIMENTAL_COREPACK=1`.                                                                                |
+
+To run the database step from your computer instead, set `DATABASE_URL` and run `pnpm --filter @detent/db db:deploy -- --force` from the repository root.
+
+## Making it yours
+
+| To change                        | Edit                                                                                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name, links, location, time zone | [`apps/web/src/lib/site.ts`](apps/web/src/lib/site.ts) and [`social-links.ts`](apps/web/src/lib/social-links.ts)                                        |
+| Papers and theses                | [`apps/web/src/features/research/publications.ts`](apps/web/src/features/research/publications.ts) and the PDFs in `apps/web/public/academic-writings/` |
+| Projects, blog posts, pages      | [`apps/web/content/`](apps/web/content/), one folder per language                                                                                       |
+| Gear on the uses page            | [`apps/web/src/features/pages/equipment.ts`](apps/web/src/features/pages/equipment.ts)                                                                  |
+| Interface text and translations  | [`apps/web/messages/`](apps/web/messages/)                                                                                                              |
 
 ## Self-hosting with Docker instead
 
-The [`Dockerfile`](Dockerfile) builds a Node.js server image. It reads a `.env` file next to it at build time and starts the server with `node --import varlock/auto-load .output/server/index.mjs`. [`docker-compose.yaml`](docker-compose.yaml) is only for local Postgres and Redis.
+The [`Dockerfile`](Dockerfile) builds a Node.js server image. It reads a `.env` file next to it at build time and starts the server with `node --import varlock/auto-load .output/server/index.mjs`. Run `pnpm db:migrate` against an empty database, or the database step above against an existing one. [`docker-compose.yaml`](docker-compose.yaml) is only for local PostgreSQL and Redis.

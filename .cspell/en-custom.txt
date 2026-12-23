@@ -1,8 +1,8 @@
 customizer
-español
 frontmost
-inclusivity
 interruptible
 noninteractive
-português
+signups
 timebombs
+unmute
+viewports

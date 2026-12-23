@@ -1,9 +1,9 @@
 import type { CitationFormat } from './citation'
 import type { Publication } from './publications'
 
-import { Button } from '@repo/ui/components/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@repo/ui/components/tabs'
-import { toast } from '@repo/ui/components/toast'
+import { Button } from '@detent/ui/components/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@detent/ui/components/tabs'
+import { toast } from '@detent/ui/components/toast'
 import { cn } from 'cn'
 import { CheckIcon, CopyIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -41,7 +41,7 @@ export function CitationPanel(props: CitationPanelProps) {
       setCopied(true)
       toast.add({ type: 'success', title: m.research_cite_copied() })
     } catch {
-      toast.add({ type: 'error', title: m.error_copy_to_clipboard_error() })
+      toast.add({ type: 'error', title: m.common_copy_manually(), description: m.common_copy_instructions() })
     }
   }
 
@@ -77,7 +77,7 @@ export function CitationPanel(props: CitationPanelProps) {
       </div>
       {CITATION_FORMATS.map((item) => (
         <TabsContent key={item.id} value={item.id}>
-          <pre className='max-h-72 overflow-auto rounded-lg border bg-backdrop/60 p-4 font-mono text-xs/relaxed wrap-break-word whitespace-pre-wrap text-foreground/90 select-all'>
+          <pre className='max-h-72 overflow-auto rounded-lg border bg-muted p-4 font-mono text-xs/relaxed wrap-break-word whitespace-pre-wrap text-foreground/90 select-all'>
             {formatCitation(publication, item.id, ENV.SITE_URL)}
           </pre>
         </TabsContent>

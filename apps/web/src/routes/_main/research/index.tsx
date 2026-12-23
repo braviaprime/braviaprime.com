@@ -1,9 +1,10 @@
-import { ExternalLink } from '@repo/ui/components/external-link'
+import { ExternalLink } from '@detent/ui/components/external-link'
 import { createFileRoute, notFound } from '@tanstack/react-router'
+import { cn } from 'cn'
 import { ArrowRightIcon, DownloadIcon } from 'lucide-react'
 
-import { OceanPage } from '@/components/ocean-page'
-import { PageHeader } from '@/components/page-header'
+import { actionStyle } from '@/components/action-styles'
+import { deviceTitle, infoHeading, infoIntro, infoPage, infoSection, infoStage } from '@/features/pages/info-layout'
 import { getPage } from '@/features/pages/pages.functions'
 import { PublicationBrowser } from '@/features/research/publication-browser'
 import { getJournalCount, PUBLICATIONS, sortPublications } from '@/features/research/publications'
@@ -78,48 +79,67 @@ function RouteComponent() {
   ]
 
   return (
-    <OceanPage>
-      <PageHeader title={page.title} description={m.research_intro()}>
-        <div className='mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm'>
-          <ExternalLink href={SITE.socials.orcid} className='group inline-flex items-center gap-2 text-link'>
-            {m.research_orcid()}
-            <ArrowRightIcon
-              aria-hidden='true'
-              className='size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1'
-            />
-          </ExternalLink>
-          <a
-            href='/research.bib'
-            download='braviaprime-publications.bib'
-            className='inline-flex items-center gap-2 text-link'
-          >
-            <DownloadIcon aria-hidden='true' className='size-4' />
-            {m.research_download_bibtex()}
-          </a>
-        </div>
-      </PageHeader>
-      <div className='mb-16 grid gap-10 border-t pt-8 md:mb-24 md:grid-cols-[1fr_auto] md:gap-16'>
+    <div className={infoPage}>
+      <div className='grid items-center gap-10 min-[921px]:grid-cols-[minmax(0,1fr)_minmax(0,.78fr)]'>
         <div>
-          <h2 className='mb-5 text-xs text-muted-foreground'>{m.research_interests_label()}</h2>
-          <ul className='grid gap-x-8 gap-y-3 text-lg tracking-tight sm:grid-cols-2'>
+          <h1 className={deviceTitle}>{page.title}</h1>
+          <p className={cn(infoIntro, 'whitespace-pre-line')}>{m.research_intro()}</p>
+          <div className='mt-[1.6rem] flex flex-wrap items-center gap-[.82rem] max-[921px]:gap-2.5'>
+            <ExternalLink href={SITE.socials.orcid} className={actionStyle}>
+              {m.research_orcid()}
+              <ArrowRightIcon aria-hidden='true' />
+            </ExternalLink>
+            <a href='/research.bib' download='braviaprime-publications.bib' className={actionStyle}>
+              <DownloadIcon aria-hidden='true' />
+              {m.research_download_bibtex()}
+            </a>
+          </div>
+        </div>
+        <div aria-hidden='true' className={cn(infoStage, 'mx-auto w-full max-w-[33rem] max-[920px]:hidden')}>
+          <img
+            src='/images/devices/research.webp'
+            width={1100}
+            height={740}
+            alt=''
+            fetchPriority='high'
+            className='w-full drop-shadow-[1px_16px_14px_#1213162e] motion-safe:animate-in motion-safe:duration-700 motion-safe:fade-in'
+          />
+        </div>
+      </div>
+
+      <section
+        className={cn(
+          infoSection,
+          'mt-[clamp(2.6rem,5vw,4rem)] grid gap-10 pt-[clamp(2rem,3.6vw,3rem)] pb-[clamp(2.4rem,4vw,3.4rem)] min-[801px]:grid-cols-[1fr_auto] min-[801px]:gap-16',
+        )}
+      >
+        <div>
+          <h2 className='mb-5 text-[.92rem] text-muted-foreground'>{m.research_interests_label()}</h2>
+          <ul className='grid gap-x-8 gap-y-3 text-[clamp(1.05rem,1.3vw,1.2rem)] tracking-[-.015em] min-[641px]:grid-cols-2'>
             {INTERESTS.map((interest) => (
               <li key={interest()} className='flex gap-3'>
-                <span aria-hidden='true' className='mt-3 h-px w-4 shrink-0 bg-primary' />
+                <span aria-hidden='true' className='mt-[.8em] h-px w-4 shrink-0 bg-(--orange)' />
                 {interest()}
               </li>
             ))}
           </ul>
         </div>
-        <dl className='flex gap-8 md:gap-10'>
+        <dl className='flex gap-8 min-[801px]:gap-10'>
           {stats.map((stat) => (
             <div key={stat.label} className='flex flex-col-reverse gap-1'>
-              <dt className='text-xs text-muted-foreground'>{stat.label}</dt>
-              <dd className='font-serif text-5xl text-primary tabular-nums'>{stat.value}</dd>
+              <dt className='text-[.86rem] text-muted-foreground'>{stat.label}</dt>
+              <dd className='text-[clamp(2.6rem,4vw,3.4rem)] leading-none font-[570] tracking-[-.04em] text-foreground tabular-nums'>
+                {stat.value}
+              </dd>
             </div>
           ))}
         </dl>
-      </div>
-      <PublicationBrowser publications={PUBLICATIONS} />
-    </OceanPage>
+      </section>
+
+      <section className={cn(infoSection, 'pt-[clamp(2rem,3.6vw,3rem)] pb-(--page-gap)')}>
+        <h2 className={cn(infoHeading, 'mb-8')}>{m.research_all()}</h2>
+        <PublicationBrowser publications={PUBLICATIONS} />
+      </section>
+    </div>
   )
 }

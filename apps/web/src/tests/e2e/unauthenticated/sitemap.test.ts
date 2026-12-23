@@ -3,6 +3,7 @@ import { SyntaxValidator } from 'fast-xml-validator'
 import { create } from 'xmlbuilder2'
 
 import { ENV } from '@/env'
+import { isPublishedPost } from '@/features/posts/posts.server'
 import { PUBLICATIONS } from '@/features/research/publications'
 import { getLocalizedUrl } from '@/lib/url'
 import { locales } from '@/paraglide/runtime'
@@ -33,15 +34,16 @@ test('serves a sitemap with every public URL and its metadata', async ({ request
       ] as const
     }),
   )
+  const publishedPosts = allPosts.filter((post) => isPublishedPost(post))
   expect(urls).toHaveLength(
-    locales.length + allPages.length + allPosts.length + allProjects.length + PUBLICATIONS.length * locales.length,
+    locales.length * (1 + PUBLICATIONS.length) + allPages.length + publishedPosts.length + allProjects.length,
   )
   expect(entries.size).toBe(urls.length)
 
   for (const [location, entry] of entries) {
     const url = new URL(location ?? '')
     expect(url.origin).toBe(new URL(ENV.SITE_URL).origin)
-    expect(url.pathname).not.toMatch(/\/(?:admin|account|unsubscribe|api|og)(?:\/|$)/)
+    expect(url.pathname).not.toMatch(/\/(?:admin|account|emails|unsubscribe|api|og)(?:\/|$)/)
     expect(['weekly', 'monthly', 'yearly']).toContain(entry.frequency)
     expect(entry.priority).toBeGreaterThanOrEqual(0)
     expect(entry.priority).toBeLessThanOrEqual(1)
@@ -49,19 +51,19 @@ test('serves a sitemap with every public URL and its metadata', async ({ request
 
   for (const locale of locales) {
     expect(entries.get(getLocalizedUrl('/', locale))?.priority).toBe(1)
-    for (const path of ['/about', '/blog', '/projects', '/research'] as const)
-      expect(entries.get(getLocalizedUrl(path, locale))?.priority).toBeCloseTo(0.8, 8)
-    expect(entries.get(getLocalizedUrl('/blog', locale))?.frequency).toBe('weekly')
-    for (const path of ['/privacy', '/terms'] as const)
-      expect(entries.get(getLocalizedUrl(path, locale))).toMatchObject({ priority: 0.4, frequency: 'yearly' })
     for (const publication of PUBLICATIONS)
       expect(entries.get(getLocalizedUrl(`/research/${publication.slug}`, locale))).toMatchObject({
         priority: 0.7,
         frequency: 'yearly',
       })
+    for (const path of ['/about', '/blog', '/projects', '/research'] as const)
+      expect(entries.get(getLocalizedUrl(path, locale))?.priority).toBeCloseTo(0.8, 8)
+    expect(entries.get(getLocalizedUrl('/blog', locale))?.frequency).toBe('weekly')
+    for (const path of ['/privacy', '/terms'] as const)
+      expect(entries.get(getLocalizedUrl(path, locale))).toMatchObject({ priority: 0.4, frequency: 'yearly' })
 
     const indexUpdates = new Map([
-      ['/blog', allPosts.filter((post) => post.locale === locale).map((post) => Date.parse(post.updatedAt))],
+      ['/blog', publishedPosts.filter((post) => post.locale === locale).map((post) => Date.parse(post.updatedAt))],
       [
         '/projects',
         allProjects.filter((project) => project.locale === locale).map((project) => Date.parse(project.updatedAt)),
@@ -69,7 +71,7 @@ test('serves a sitemap with every public URL and its metadata', async ({ request
     ])
     for (const [records, prefix] of [
       [allPages, ''],
-      [allPosts, '/blog'],
+      [publishedPosts, '/blog'],
       [allProjects, '/projects'],
     ] as const) {
       for (const record of records.filter((item) => item.locale === locale)) {

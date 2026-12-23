@@ -18,9 +18,7 @@ export function PublicationAuthors(props: PublicationAuthorsProps) {
         <span key={`${author.family}-${author.given}`}>
           {index > 0 && ', '}
           <span
-            className={cn(
-              author.me && 'font-medium text-foreground underline decoration-primary/60 underline-offset-4',
-            )}
+            className={cn(author.me && 'font-medium text-foreground underline decoration-signal underline-offset-4')}
           >
             {getAuthorName(author)}
           </span>

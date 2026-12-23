@@ -1,8 +1,8 @@
-import type { Database } from '@repo/db'
+import type { Database } from '@detent/db'
 import type { SocialProviders } from 'better-auth'
 
 import { drizzleAdapter } from '@better-auth/drizzle-adapter/relations-v2'
-import * as schema from '@repo/db/schema/auth'
+import * as schema from '@detent/db/schema/auth'
 import { betterAuth } from 'better-auth'
 import { APIError } from 'better-auth/api'
 import { admin, lastLoginMethod } from 'better-auth/plugins'
@@ -33,13 +33,31 @@ function getSocialProviders(): SocialProviders {
   return providers
 }
 
+// Trust both the bare and the www form of the site address. Hosts often redirect one to the other,
+// and sign-in requests from the form that SITE_URL does not name would otherwise fail with
+// "Invalid origin".
+export function getTrustedOrigins(url: string) {
+  const { protocol, hostname, port } = new URL(url)
+  const suffix = port ? `:${port}` : ''
+  const origins = [`${protocol}//${hostname}${suffix}`]
+  const isDomain = hostname.includes('.') && !/^[\d.]+$/.test(hostname) && !hostname.includes(':')
+
+  if (isDomain) {
+    const twin = hostname.startsWith('www.') ? hostname.slice(4) : `www.${hostname}`
+    origins.push(`${protocol}//${twin}${suffix}`)
+  }
+
+  return origins
+}
+
 export function createAuth(database: Database) {
   return betterAuth({
     baseURL: ENV.BETTER_AUTH_URL,
     secret: ENV.BETTER_AUTH_SECRET,
     advanced: {
       ipAddress: {
-        ipAddressHeaders: ['cf-connecting-ip'],
+        // Cloudflare sets cf-connecting-ip; the Vercel edge overwrites x-real-ip with the visitor's address.
+        ipAddressHeaders: [process.env.VERCEL === '1' ? 'x-real-ip' : 'cf-connecting-ip'],
       },
     },
     database: drizzleAdapter(database, {
@@ -47,6 +65,12 @@ export function createAuth(database: Database) {
       schema,
       usePlural: true,
     }),
+    user: {
+      additionalFields: {
+        passNumber: { type: 'number', required: false, input: false },
+        avatarSeed: { type: 'number', required: false, input: false },
+      },
+    },
     databaseHooks: {
       user: {
         update: {
@@ -65,7 +89,7 @@ export function createAuth(database: Database) {
         },
       },
     },
-    trustedOrigins: [ENV.BETTER_AUTH_URL],
+    trustedOrigins: getTrustedOrigins(ENV.BETTER_AUTH_URL),
     socialProviders: getSocialProviders(),
     plugins: [admin(), lastLoginMethod({ storeInDatabase: true }), tanstackStartCookies()],
   })

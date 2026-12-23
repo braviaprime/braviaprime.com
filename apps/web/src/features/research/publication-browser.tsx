@@ -1,6 +1,6 @@
 import type { Publication, PublicationType } from './publications'
 
-import { Input } from '@repo/ui/components/input'
+import { Input } from '@detent/ui/components/input'
 import { cn } from 'cn'
 import { SearchIcon } from 'lucide-react'
 import { useDeferredValue, useId, useState } from 'react'
@@ -71,11 +71,11 @@ export function PublicationBrowser(props: PublicationBrowserProps) {
               }}
               className={cn(
                 'inline-flex h-8 items-center gap-2 rounded-full border px-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground',
-                'aria-pressed:border-primary/60 aria-pressed:bg-primary/10 aria-pressed:text-foreground',
+                'aria-pressed:border-(--edge-hover) aria-pressed:bg-(--white) aria-pressed:text-foreground',
               )}
             >
               {item.label}
-              <span className='text-xs text-muted-foreground/80 tabular-nums'>{item.count}</span>
+              <span className='text-xs text-muted-foreground tabular-nums'>{item.count}</span>
             </button>
           ))}
         </fieldset>
@@ -107,7 +107,7 @@ export function PublicationBrowser(props: PublicationBrowserProps) {
         <section key={year} aria-labelledby={`year-${year}`} className='grid gap-x-10 border-t md:grid-cols-[7rem_1fr]'>
           <h2
             id={`year-${year}`}
-            className='pt-8 font-mono text-sm text-primary md:sticky md:top-28 md:self-start md:text-base'
+            className='pt-8 font-mono text-sm text-signal-ink md:sticky md:top-28 md:self-start md:text-base'
           >
             {year}
           </h2>

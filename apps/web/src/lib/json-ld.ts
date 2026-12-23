@@ -63,6 +63,7 @@ type JsonLdWebSiteOptions = {
 }
 
 type JsonLdPageOptions = JsonLdWebSiteOptions & {
+  ogVersion?: string
   pathname: `/${string}`
 }
 
@@ -91,6 +92,7 @@ export function createJsonLdWebSite(options: JsonLdWebSiteOptions): WithContext<
   return {
     '@context': 'https://schema.org',
     ...webSite,
+    image: getOgImageUrl('/', options.locale),
     description: options.description,
     publisher: createJsonLdPerson({ sameAs: Object.values(SITE.socials) }),
     dateCreated: '2022-02-01T00:00:00Z',
@@ -103,6 +105,7 @@ export function createJsonLdWebPage(options: JsonLdWebPageOptions): WithContext<
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    image: getOgImageUrl(options.pathname, options.locale, options.ogVersion),
     name: options.title,
     description: options.description,
     url: getLocalizedUrl(options.pathname, options.locale),
@@ -115,6 +118,7 @@ export function createJsonLdAboutPage(options: JsonLdWebPageOptions): WithContex
   return {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
+    image: getOgImageUrl(options.pathname, options.locale, options.ogVersion),
     name: options.title,
     description: options.description,
     url: getLocalizedUrl(options.pathname, options.locale),
@@ -139,8 +143,8 @@ export function createJsonLdBlogPosting(options: JsonLdBlogPostingOptions): With
       '@id': getLocalizedUrl(options.pathname, options.locale),
     },
     image: options.image
-      ? getLocalizedUrl(options.image, options.locale)
-      : getOgImageUrl(options.pathname, options.locale),
+      ? new URL(options.image, ENV.SITE_URL).href
+      : getOgImageUrl(options.pathname, options.locale, options.ogVersion),
     datePublished: options.datePublished,
     dateModified: options.dateModified,
     author: person,
@@ -165,7 +169,7 @@ export function createJsonLdProject(
     }),
     dateCreated: options.dateCreated,
     author: createJsonLdPerson(),
-    thumbnailUrl: getOgImageUrl(options.pathname, options.locale),
+    thumbnailUrl: getOgImageUrl(options.pathname, options.locale, options.ogVersion),
     inLanguage: options.locale,
   }
 }
@@ -176,6 +180,7 @@ export function createJsonLdCollectionPage(options: JsonLdCollectionPageOptions)
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    image: getOgImageUrl(options.pathname, options.locale, options.ogVersion),
     '@id': url,
     name: options.title,
     description: options.description,

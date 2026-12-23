@@ -1,6 +1,6 @@
 import { SITE } from './site'
 
-export const SOCIAL_LINKS = [
+export const PRIMARY_SOCIAL_LINKS = [
   {
     href: SITE.socials.github,
     title: 'GitHub',
@@ -10,20 +10,24 @@ export const SOCIAL_LINKS = [
     title: 'ORCID',
   },
   {
+    href: SITE.socials.twitter,
+    title: 'X',
+  },
+  {
+    href: SITE.socials.instagram,
+    title: 'Instagram',
+  },
+] as const
+
+export const SOCIAL_LINKS = [
+  ...PRIMARY_SOCIAL_LINKS,
+  {
     href: SITE.socials.youtube,
     title: 'YouTube',
   },
   {
     href: SITE.socials.tiktok,
     title: 'TikTok',
-  },
-  {
-    href: SITE.socials.instagram,
-    title: 'Instagram',
-  },
-  {
-    href: SITE.socials.twitter,
-    title: 'X',
   },
   {
     href: SITE.socials.facebook,

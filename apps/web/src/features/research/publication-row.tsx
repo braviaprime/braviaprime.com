@@ -1,6 +1,6 @@
 import type { Publication } from './publications'
 
-import { buttonVariants } from '@repo/ui/components/button'
+import { buttonVariants } from '@detent/ui/components/button'
 import { Link } from '@tanstack/react-router'
 import { cn } from 'cn'
 import { ArrowUpRightIcon, FileTextIcon } from 'lucide-react'
@@ -25,9 +25,9 @@ export function PublicationRow(props: PublicationRowProps) {
   return (
     <article className='group/publication border-b py-8'>
       <div className='mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground'>
-        <span className='text-primary'>{getPublicationTypeLabel(publication.type)}</span>
+        <span className='text-signal-ink'>{getPublicationTypeLabel(publication.type)}</span>
         {isLeadAuthor(publication) && (
-          <span className='rounded-full border border-primary/40 px-2 py-0.5 text-primary'>
+          <span className='rounded-full border border-(--edge) px-2 py-0.5 text-foreground'>
             {m.research_lead_author()}
           </span>
         )}
@@ -39,13 +39,13 @@ export function PublicationRow(props: PublicationRowProps) {
         <Link
           to='/research/$slug'
           params={{ slug: publication.slug }}
-          className='hover:text-primary focus-visible:text-primary'
+          className='hover:text-signal-ink focus-visible:text-signal-ink'
         >
           {publication.title}
         </Link>
       </Heading>
       <PublicationAuthors authors={publication.authors} className='mb-2 text-sm' />
-      <p className='text-sm text-muted-foreground/80 italic'>{getPublicationSource(publication)}</p>
+      <p className='text-sm text-muted-foreground italic'>{getPublicationSource(publication)}</p>
       {!compact && (
         <div className='mt-5 -ml-2.5 flex flex-wrap items-center gap-1'>
           <a

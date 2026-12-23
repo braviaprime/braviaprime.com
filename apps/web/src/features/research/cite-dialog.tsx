@@ -1,6 +1,6 @@
 import type { Publication } from './publications'
 
-import { Button } from '@repo/ui/components/button'
+import { Button } from '@detent/ui/components/button'
 import {
   Dialog,
   DialogContent,
@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@repo/ui/components/dialog'
+} from '@detent/ui/components/dialog'
 import { QuoteIcon } from 'lucide-react'
 
 import { m } from '@/paraglide/messages'

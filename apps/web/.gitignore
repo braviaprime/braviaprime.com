@@ -12,6 +12,3 @@ src/env.ts
 
 # Paraglide
 project.inlang/cache
-
-# Vercel
-.vercel/

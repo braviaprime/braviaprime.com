@@ -8,7 +8,8 @@ node_modules/
 tsconfig.tsbuildinfo
 
 # Environment Variables
-.env*
+.env
+.env.*
 !.env.schema
 
 # Test Artifacts
@@ -16,9 +17,6 @@ coverage/
 playwright-report/
 test-results/
 apps/web/src/tests/e2e/.auth/
-
-# Vercel
-.vercel/
 
 # Miscellaneous
 .DS_Store

@@ -6,6 +6,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { allPages, allPosts, allProjects } from 'content-collections'
 import { EnumChangefreq, ErrorLevel, SitemapStream, streamToPromise } from 'sitemap'
 
+import { isPublishedPost } from '@/features/posts/posts.server'
 import { PUBLICATIONS } from '@/features/research/publications'
 import { getLocalizedUrl } from '@/lib/url'
 import { locales } from '@/paraglide/runtime'
@@ -14,8 +15,8 @@ export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: async () => {
-        const urls: SitemapItemLoose[] = locales.flatMap((locale) => {
-          const posts = allPosts.filter((post) => post.locale === locale)
+        const entries = locales.flatMap((locale) => {
+          const posts = allPosts.filter((post) => post.locale === locale && isPublishedPost(post))
           const projects = allProjects.filter((project) => project.locale === locale)
 
           return [
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/sitemap.xml')({
               .map((page) => {
                 let priority = 0.5
                 let frequency = EnumChangefreq.MONTHLY
-                let updatedAt = page.updatedAt
+                let updatedAt: string | undefined = page.updatedAt
 
                 if (['about', 'blog', 'projects', 'research'].includes(page.slug)) {
                   priority = 0.8
@@ -63,17 +64,27 @@ export const Route = createFileRoute('/sitemap.xml')({
               frequency: EnumChangefreq.YEARLY,
               updatedAt: undefined,
             })),
-          ].map((entry) => ({
-            url: getLocalizedUrl(entry.pathname, locale),
-            lastmod: entry.updatedAt,
-            changefreq: entry.frequency,
-            priority: entry.priority,
-          }))
+          ].map((entry) => ({ ...entry, locale, url: getLocalizedUrl(entry.pathname, locale) }))
         })
+
+        const alternatives = new Map<string, Array<{ lang: string; url: string }>>()
+        for (const { pathname, locale, url } of entries) {
+          const links = alternatives.get(pathname) ?? []
+          links.push({ lang: locale, url })
+          alternatives.set(pathname, links)
+        }
+
+        const urls: SitemapItemLoose[] = entries.map(({ url, updatedAt, frequency, priority, pathname }) => ({
+          url,
+          lastmod: updatedAt && Number.isFinite(Date.parse(updatedAt)) ? updatedAt : undefined,
+          changefreq: frequency,
+          priority,
+          links: alternatives.get(pathname),
+        }))
 
         const stream = new SitemapStream({
           level: ErrorLevel.THROW,
-          xmlns: { news: false, video: false, xhtml: false, image: false },
+          xmlns: { news: false, video: false, xhtml: true, image: false },
         })
 
         const xml = await streamToPromise(Readable.from(urls).pipe(stream))
@@ -90,11 +101,8 @@ export const Route = createFileRoute('/sitemap.xml')({
 })
 
 function getLatestUpdatedAt(pageUpdatedAt: string, items: ReadonlyArray<{ updatedAt: string }>) {
-  let latest = Date.parse(pageUpdatedAt)
+  const timestamps = [Date.parse(pageUpdatedAt), ...items.map((item) => Date.parse(item.updatedAt))]
+  const latest = Math.max(...timestamps.filter((time) => Number.isFinite(time)))
 
-  for (const item of items) {
-    latest = Math.max(latest, Date.parse(item.updatedAt))
-  }
-
-  return new Date(latest).toISOString()
+  return Number.isFinite(latest) ? new Date(latest).toISOString() : undefined
 }

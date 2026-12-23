@@ -1,159 +1,59 @@
-<div align="center">
-  <a href="https://braviaprime.com">
-    <img alt="Bravíaprime homepage" src=".github/images/header.png" width="100%">
-  </a>
+<a href="https://www.braviaprime.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/hero-dark.webp">
+    <img alt="Olanrewaju Toyyib · BP–01, an ivory field console with a live display, a rotary dial and three keys" src=".github/images/hero-light.webp" width="100%">
+  </picture>
+</a>
 
-  <h1>braviaprime.com</h1>
+This is the source of [braviaprime.com](https://www.braviaprime.com), the portfolio, blog and research home of Olanrewaju Toyyib, a full-stack engineer and AI researcher in Ilorin, Nigeria.
 
-  <p>
-    <strong>Software at the surface. Research in the deep.</strong><br />
-    The personal site, research hub and blog of Olanrewaju Toyyib Olaitan, full-stack engineer and AI researcher.
-  </p>
+Every page is played on an instrument. Turn the dial on the home page to browse my projects, switch it to the clock to travel from Ilorin to Munich, London and New York, or press the teal key to open what you have selected.
 
-  <p>
-    <a href="https://braviaprime.com">Live site</a> •
-    <a href="#whats-inside">What's inside</a> •
-    <a href="#local-development">Local development</a> •
-    <a href="DEPLOYMENT.md">Deploying</a> •
-    <a href="#credits">Credits</a>
-  </p>
+[Visit braviaprime.com](https://www.braviaprime.com) · [Deploy it](DEPLOYMENT.md) · [Run it locally](docs/development.md)
 
-  <p>
-    <img src="https://img.shields.io/badge/TanStack_Start-111111?style=for-the-badge&logo=reactquery&logoColor=white" alt="TanStack Start" />
-    <img src="https://img.shields.io/badge/React_19-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
-    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
-    <img src="https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black" alt="Drizzle ORM" />
-    <img src="https://img.shields.io/badge/pnpm_+_Turborepo-F69220?style=for-the-badge&logo=pnpm&logoColor=white" alt="pnpm and Turborepo" />
-  </p>
-</div>
+## The Bravíaprime collection
 
----
+![Six instruments of the Bravíaprime collection: a field console, a cartridge, a signal board, a data deck, a slide viewer and a receiver](.github/images/collection.webp)
 
-## What's inside
+Each instrument is a Blender render with an ivory shell, graphite trays and a teal signal line. The screens, keys and dials on top are live HTML and canvas, placed with projected coordinates so they stay aligned as the image scales.
 
-The site is a dive: every section sits deeper in the ocean, and a depth meter on the side follows you down from the sunlight zone to the abyss.
+| Instrument          | Page                                 | What you do with it                                      |
+| ------------------- | ------------------------------------ | -------------------------------------------------------- |
+| BP–01 Field Console | Home                                 | Turn the dial through projects, music, stats and clock   |
+| BP–02 Cartridge     | [Blog](apps/web/src/features/posts/) | Every article is a cartridge with its own label          |
+| BP–03 Signal Board  | Guestbook                            | Recent visitors light up as pixel avatars                |
+| BP–04 Data Deck     | Dashboard                            | Page views, coding time, GitHub and music on one dial    |
+| BP–05 Slide Viewer  | About                                | Pull the lever to move through four chapters of my story |
+| BP–06 Desk          | Uses                                 | Tap a pin on the desk to see the gear behind it          |
+| BP–08 Receiver      | Not found                            | Tune the dial to find another channel                    |
+| BP–09 Monitor       | Admin                                | Traffic trends for the site owner                        |
+| BP–10 Printer       | Email notifications                  | Prints a slip for each comment and reply                 |
 
-**Research hub (new)**
+| [Uses desk](apps/web/src/routes/_main/uses.tsx)                           | [Slide viewer](apps/web/src/routes/_main/-components/about/album.tsx)          |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![The BP–06 desk with pins on each device](.github/images/desk.webp)      | ![The BP–05 slide viewer showing the first chapter](.github/images/album.webp) |
+| **[Receiver](apps/web/src/components/receiver.tsx)**                      |                                                                                |
+| ![The BP–08 receiver on the not-found page](.github/images/receiver.webp) |                                                                                |
 
-- `/research` lists every paper, review and thesis with search, type filters and year groups, plus live counts of publications, peer-reviewed work and journals.
-- Each publication has its own page with the abstract summary, keywords, authors, DOI, PDF and related project.
-- One-click citations in APA, IEEE and BibTeX, and the whole list as a single file at [`/research.bib`](https://braviaprime.com/research.bib).
-- Google Scholar `citation_*` tags and Schema.org `ScholarlyArticle` / `Thesis` data on every publication page, and a `Person` profile with ORCID and affiliation for search engines.
-- Featured research on the home page, and Open Graph images generated for each paper.
+## Research
 
-**Everywhere**
+The [research hub](apps/web/src/features/research/) lists my papers and theses with filters, search and a page for each publication. Every entry has ready-to-copy APA, IEEE and BibTeX citations, the whole list downloads as one `research.bib` file, and each page carries the Highwire Press tags that Google Scholar, Zotero and Mendeley read.
 
-- Command palette: press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> to jump to any page, paper, article or project.
-- Six languages (English, 繁體中文, 简体中文, 日本語, Español, Português) with a URL prefix for each language.
-- Blog with MDX, comments, replies, likes and view counts; guestbook; dashboard with GitHub, YouTube and WakaTime stats; an admin area.
-- Sign-in with GitHub or Google, email notifications for comments and replies, RSS feed and sitemap.
+## Codebase
 
-### Email notifications
+| Area                         | Implementation                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| [Web](apps/web/)             | TanStack Start, React, TypeScript, TanStack Query and Paraglide (six languages) |
+| [Detent](packages/ui/)       | Base UI and Tailwind CSS, with a [Storybook catalog](apps/storybook/)           |
+| [Content](packages/mdx/)     | MDX, syntax highlighting and [sharing cards](apps/web/README.md#sharing-images) |
+| [API](packages/api/)         | oRPC, [Better Auth](packages/auth/) and [React Email](packages/email/)          |
+| [Storage](packages/db/)      | PostgreSQL with Drizzle ORM and [Redis](packages/kv/)                           |
+| [Tooling](packages/scripts/) | pnpm, Turborepo, Vite, Vitest and Playwright                                    |
 
-<table width="100%">
-  <tr>
-    <td align="center" width="50%">
-      <strong>Comment notification</strong><br /><br />
-      <img alt="Comment notification email" src=".github/images/comment-notification-email.png" width="90%">
-    </td>
-    <td align="center" width="50%">
-      <strong>Reply notification</strong><br /><br />
-      <img alt="Reply notification email" src=".github/images/reply-notification-email.png" width="90%">
-    </td>
-  </tr>
-</table>
+## Credits and license
 
-## Tech stack
+This site is built on [Nelson Lai's open-source portfolio](https://github.com/nelsonlaidev/nelsonlai.dev) and its Detent design system. Thank you, Nelson. The code is licensed under the [GNU AGPL v3 only](LICENSE), like the original, and the [third-party notices](NOTICE.md) list what else it includes.
 
-| Area                | Tools                                                             |
-| ------------------- | ----------------------------------------------------------------- |
-| Framework           | TanStack Start, React 19, Vite, Nitro                             |
-| Language and checks | TypeScript, oxlint, oxfmt, cspell, knip, Lefthook                 |
-| Data                | PostgreSQL with Drizzle ORM, Upstash Redis (cache, rate limiting) |
-| API and auth        | oRPC, Better Auth                                                 |
-| Content             | MDX via Content Collections, Shiki                                |
-| Languages           | Paraglide JS (inlang)                                             |
-| UI                  | Base UI, Tailwind CSS 4, Storybook                                |
-| Environment         | varlock (typed, validated `.env.schema`)                          |
-| Tests               | Vitest, Playwright                                                |
+The Bravíaprime instruments, renders, illustrations, logo and my own writing are separate from the code. See [artwork and content](ASSETS.md).
 
-## Repository layout
-
-```text
-braviaprime.com/
-├── apps/
-│   ├── web/                 # The website (routes, features, content, public assets)
-│   └── storybook/           # UI component workshop
-├── packages/
-│   ├── api/                 # oRPC routers (GitHub, YouTube, comments, likes, ...)
-│   ├── auth/                # Better Auth setup
-│   ├── db/                  # Drizzle schema, migrations, seed, upgrade/ SQL
-│   ├── email/               # React Email templates
-│   ├── kv/                  # Redis cache and rate limiting
-│   ├── mdx/                 # MDX plugins
-│   ├── scripts/             # README image generator
-│   ├── ui/                  # Shared components
-│   └── utils/               # Shared helpers
-├── DEPLOYMENT.md            # Vercel, environment variables, database upgrade
-└── vercel.json
-```
-
-## Local development
-
-You'll need Node.js 24+, the pnpm version pinned in [`package.json`](package.json) (run `corepack enable` once), and Docker Compose. Run the commands below from the repository root.
-
-Create `apps/web/.env.local` with these settings. Generate a different value for each blank secret with `openssl rand -hex 32`, and keep `IP_ADDRESS_SALT` stable. See the [environment schema](apps/web/.env.schema) for optional integrations.
-
-```dotenv
-DATABASE_URL="postgres://postgres:postgres@localhost:5432/braviaprime"
-UPSTASH_REDIS_REST_URL="http://localhost:8079"
-UPSTASH_REDIS_REST_TOKEN="local-uprest-token-7f3c9a2e6b1d4f80"
-IP_ADDRESS_SALT=""
-BETTER_AUTH_SECRET=""
-JWT_SECRET=""
-RESEND_FROM_EMAIL="Local Development <noreply@example.com>"
-```
-
-```bash
-pnpm install
-pnpm env:check
-pnpm env:generate
-docker compose up -d --wait
-pnpm db:migrate
-pnpm db:seed
-pnpm dev
-```
-
-Open [localhost:3000](http://localhost:3000).
-
-| Command                               | What it does                                  |
-| ------------------------------------- | --------------------------------------------- |
-| `pnpm dev`                            | Website on port 3000                          |
-| `pnpm email:dev`                      | Email template preview on port 3001           |
-| `pnpm storybook`                      | Component workshop on port 6006               |
-| `pnpm build`                          | Production build                              |
-| `pnpm lint` / `pnpm format`           | Lint and format                               |
-| `pnpm typecheck`                      | Type-check every package                      |
-| `pnpm test:unit` / `pnpm test:e2e`    | Unit and end-to-end tests                     |
-| `pnpm i18n:check` / `pnpm spellcheck` | Translation and spelling checks               |
-| `pnpm readme:images`                  | Re-create the screenshots used in this README |
-
-## Adding a publication
-
-1. Put the PDF in `apps/web/public/academic-writings/` (in `publication/`, `dissertation/` or `project/`).
-2. Add an entry to [`apps/web/src/features/research/publications.ts`](apps/web/src/features/research/publications.ts): title, authors (mark yourself with `me: true`), year, venue, volume, issue, pages, DOI, keywords and a short summary. Set `featured: true` to show it on the home page.
-
-The research page, the publication page, citations, `/research.bib`, the sitemap, the command palette and the Open Graph image all update from that one entry.
-
-## Deploying
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the Vercel settings, the environment variables that changed from the old Next.js site, and the one-time database upgrade.
-
-## Credits
-
-The ocean design and the codebase this site is built on are [Seafold](https://github.com/nelsonlaidev/nelsonlai.dev) by [Nelson Lai](https://nelsonlai.dev), released under the MIT License. The research hub, publication pages, citation tools and command palette were added for this site.
-
-## License
-
-The code is under the [MIT License](LICENSE). The publications and their PDFs remain © their authors.
+[Olanrewaju Toyyib](https://github.com/braviaprime) · [ORCID](https://orcid.org/0000-0002-9286-5110) · [Say hello in the guestbook](https://www.braviaprime.com/guestbook)
