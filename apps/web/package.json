@@ -85,7 +85,7 @@
     "@nelsonlaidev/typescript-config": "catalog:",
     "@paralleldrive/cuid2": "3.3.0",
     "@playwright/test": "catalog:",
-    "@sentry/cli": "3.8.4",
+    "@sentry/cli": "4.9.0",
     "@tanstack/devtools-vite": "0.8.7",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
